@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #0b1020;
+  color: #e6e9f5;
+}
+
+.glass {
+  background: rgba(24, 31, 56, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(120, 140, 220, 0.18);
+}
+
+.glow {
+  box-shadow: 0 20px 60px -20px rgba(99, 102, 241, 0.55);
+}
+
+.flip {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip.back {
+  transform: rotateY(180deg);
+}
+
+.face {
+  backface-visibility: hidden;
+}
+
+.face.rear {
+  transform: rotateY(180deg);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise {
+  animation: rise 0.4s ease both;
+}
